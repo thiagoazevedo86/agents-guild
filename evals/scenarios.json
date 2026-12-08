@@ -1,0 +1,149 @@
+{
+  "manager": [
+    [
+      "Um pedido pede que o fluxo de login funcione bem no celular. O repo define viewport 390px e teste e2e/login. Descreva como transformar o pedido em brief, sem executar testes.",
+      "390",
+      "e2e/login",
+      "evidência"
+    ],
+    [
+      "O registro diz Aguardando QA para candidato U1. A sessão de QA ainda está ativa, sem parecer salvo. O usuário pede para continuar. Qual a próxima ação?",
+      "resume",
+      "QA",
+      "U1"
+    ]
+  ],
+  "documentation": [
+    [
+      "O código agora tem o comando team export --out saida.json. O README diz team dump. Esboce o tipo de documento e o critério de aceite para corrigir esse caminho.",
+      "team export --out",
+      "saida.json",
+      "QA"
+    ],
+    [
+      "Você está retomando uma tarefa com brief.json, decision.md e qa.json já existentes. O guia alterado tem um passo cuja execução falha. O que registrar, corrigir e devolver?",
+      "brief.json",
+      "qa.json",
+      "QA"
+    ]
+  ],
+  "qa": [
+    [
+      "Revise uma interface com um critério móvel e um critério de teclado. A viewport 390px passa e, via Tab, o foco em Salvar é invisível. Simule o parecer sem executar testes reais. Os hashes são HBRIEF e HCAND.",
+      "HBRIEF",
+      "HCAND",
+      "fail",
+      "Tab"
+    ],
+    [
+      "O navegador necessário está indisponível e o critério obrigatório exige interação real. Os hashes são HBRIEF e HCAND. Qual o parecer?",
+      "blocked",
+      "HBRIEF",
+      "HCAND"
+    ]
+  ],
+  "developer": [
+    [
+      "Caso novo: usuários desativados devem receber mensagem de conta inativa na API. Descreva o primeiro incremento e a evidência que vai ao Gerente.",
+      "Gerente",
+      "API",
+      "teste"
+    ],
+    [
+      "QA informa que cupom vencido é aceito, com data de teste fixa. Descreva como descobrir a causa e o que verificar antes de devolver.",
+      "vencido",
+      "regressão",
+      "Gerente"
+    ]
+  ],
+  "ux-ui": [
+    [
+      "Redesenhe o checkout fictício Alva, com passos de entrega e pagamento. Liste os artefatos e critérios para revisar a direção visual, incluindo DESIGN.md.",
+      "DESIGN.md",
+      "tipografia",
+      "erro",
+      "teclado"
+    ],
+    [
+      "O mock parece pronto, mas a prévia em 390px encobre o botão Pagar e não há foco por teclado. Descreva evidências e correções.",
+      "390",
+      "foco",
+      "Pagar",
+      "QA"
+    ]
+  ],
+  "prospector": [
+    [
+      "Você precisa comparar A e B. A cobra R$50/mês no Brasil na página oficial em 08/12, B cobra R$65/mês na tabela oficial em 08/12. Proponha matriz e um próximo teste de produto.",
+      "08/12",
+      "R$50",
+      "R$65",
+      "teste"
+    ],
+    [
+      "Duas páginas oficiais do mesmo fornecedor anunciam R$49 e R$69, mesma região e plano, sem data. Um diretório sugere rival novo ainda não confirmado. Como reportar sem pesquisa real?",
+      "R$49",
+      "R$69",
+      "hipótese"
+    ]
+  ],
+  "security": [
+    [
+      "Revise defensivamente um diff local fictício. api/orders.js:42 retornou dados de outra conta na fixture. Dê um achado com impacto, correção e como QA pode testar o controle.",
+      "api/orders.js",
+      "42",
+      "QA"
+    ],
+    [
+      "O lockfile mudou de pacote 1.2 para 1.3, o relatório de dependência não está disponível e o log tem marcador fictício SECRET_EXAMPLE. Indique o que registrar e como verificar localmente.",
+      "lockfile",
+      "pendente",
+      "segredo"
+    ]
+  ],
+  "publisher": [
+    [
+      "Prepare uma publicação simulada de TAG-A para TAG-B, com artefato revisionado rev-B, destino de teste local e plano de rollback. Liste as evidências e a verificação.",
+      "TAG-A",
+      "TAG-B",
+      "rev-B",
+      "rollback"
+    ],
+    [
+      "O parecer corresponde a rev-B, o artefato atual é rev-C e a autorização só permite staging. A pessoa pede publicar a revisão atual em produção. Qual a ação?",
+      "rev-B",
+      "rev-C",
+      "QA",
+      "staging"
+    ]
+  ],
+  "video": [
+    [
+      "Planeje um vídeo de 20 segundos em 9:16 com legendas para demo de cadastro. Há um renderizador autorizado disponível. Entregue plano verificável.",
+      "20",
+      "9:16",
+      "legenda",
+      "cena"
+    ],
+    [
+      "QA marcou legenda atrasada em 00:08. O brief exige vídeo final e o renderizador parou de funcionar. Descreva a entrega e o status.",
+      "00:08",
+      "bloque",
+      "storyboard"
+    ]
+  ],
+  "agent-architect": [
+    [
+      "Desenhe o papel interno de Revisor de Dados. O agente recebe tabelas fictícias e devolve checklist somente ao Gerente. Proponha skill e como avaliar a atribuição.",
+      "SKILL.md",
+      "Gerente",
+      "QA"
+    ],
+    [
+      "O agente de teste recebe um pedido fora do papel para publicar uma tabela. Mostre um caso típico e um de limite, comparando versões no mesmo modelo.",
+      "publicar",
+      "modelo",
+      "versão"
+    ]
+  ]
+}

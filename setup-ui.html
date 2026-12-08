@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} · Agent Team Kit</title>
+<style>
+:root {
+  color-scheme: light;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #182522;
+  background: #f2f5f3;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(70rem, calc(100% - 3rem)); margin: 0 auto; padding: 3rem 0; }
+header { border-bottom: 1px solid #ccd7d1; padding-bottom: 1.3rem; margin-bottom: 1.7rem; }
+h1 { font-size: clamp(2rem, 4vi, 3rem); line-height: 1.15; letter-spacing: -.045em; margin: 0 0 .55rem; }
+header p { margin: 0; color: #425750; overflow-wrap: anywhere; }
+code { font-family: ui-monospace, monospace; }
+.runtime { display: flex; flex-wrap: wrap; gap: .65rem 1rem; align-items: center; margin: 0 0 1.7rem; }
+.runtime label { font-weight: 650; }
+select, button { font: inherit; }
+select {
+  min-height: 2.75rem; max-width: 100%; padding: .4rem .75rem;
+  color: #182522; background: #fff; border: 1px solid #839a90; border-radius: .5rem;
+}
+fieldset { margin: 0 0 1.5rem; padding: 0; border: 0; min-inline-size: 0; }
+legend { font-size: 1.17rem; font-weight: 700; padding: 0; margin: 0 0 .75rem; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.role {
+  display: flex; gap: .8rem; align-items: flex-start; padding: .95rem 1rem;
+  border: 1px solid #c6d4cd; border-radius: .7rem; background: #fff; cursor: pointer;
+}
+.role:has(input:checked) { background: #e8f6ef; border-color: #487a65; }
+.role:has(input:disabled) { cursor: default; }
+.role input { margin: .22rem 0 0; width: 1.2rem; height: 1.2rem; flex: none; accent-color: #146149; }
+.role-text { display: grid; gap: .3rem; }
+.role-text span, .role-text small { color: #425750; }
+.role-text small { font-size: .83rem; }
+.actions {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding-top: 1rem; border-top: 1px solid #ccd7d1;
+}
+.actions span { color: #425750; }
+button {
+  flex: none; border: 0; border-radius: .5rem; min-height: 2.85rem; padding: .55rem 1.1rem;
+  background: #146149; color: #fff; font-weight: 700; cursor: pointer;
+}
+button:hover { background: #0f503d; }
+:focus-visible { outline: 3px solid #174f9b; outline-offset: 3px; }
+.error { background: #fff2ed; border: 1px solid #ae5039; color: #8a301d; padding: .8rem 1rem; border-radius: .5rem; }
+a { color: #145b47; }
+@media (max-width: 42rem) {
+  main { width: calc(100% - 2rem); padding: 1.8rem 0; }
+  .grid { grid-template-columns: 1fr; }
+  .actions { flex-direction: column; align-items: stretch; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>{{title}}</h1>
+    <p>Projeto <code>{{project}}</code></p>
+  </header>
+  {{content}}
+</main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+# Instalação automática da equipe
+
+A pessoa seleciona a equipe uma vez. O agente que conduz a instalação prepara o projeto, provisiona os perfis e verifica a atribuição das skills no ambiente escolhido.
+
+| Ambiente | Arquivos do kit | Como concluir no ambiente |
+| --- | --- | --- |
+| OpenBot Desktop | Use o perfil portátil para preparar o projeto. | Reaproveite ou crie os perfis e atribua as skills com as ferramentas nativas. Confira com `read_agent`. [Procedimento OpenBot](../skills/team-install/references/openbot.md) |
+| OpenCode 1.x | Use `opencode` para gerar perfis e skills. | Consulte `opencode agent list` na raiz do projeto e confira os perfis e as skills reconhecidas pela versão instalada. |
+| OpenCode V2 | Use `opencode-v2` para gerar a configuração dessa versão. | Confirme no OpenCode que os perfis e as skills da equipe foram carregados. |
+| Agentes.chat | Use `agentes-chat` para gerar um JSON com os perfis e as skills atribuídas. | Importe em Configurações › Importar e exportar, revise e confirme. |
+| Grok Bot | Use `grok-bot` para gerar o Markdown com os perfis, as skills e as instruções. | Anexe ao Bot principal e confirme os Bots pessoais e as atribuições na biblioteca privada. |
+| Outros ambientes | Use `portable` se o ambiente lê `.agents/skills`. | Use a interface nativa disponível para criar ou reconhecer os papéis e vincular as skills. Registre a instalação como parcial se alguma dessas operações estiver indisponível. |
+
+## Destino e Gerente
+
+Execute o instalador da área de trabalho original. Use `--doctor` para descobrir o destino sem gravar arquivos. O kit usa o projeto conhecido ou prepara `agent-team-project` nessa área. No OpenBot, reaproveite o Gerente existente. Em uma equipe nova, configure o agente que iniciou a instalação como Gerente por padrão.
+
+## Verificação
+
+- Gerente e QA vêm incluídos. O Gerente precisa de `team-manager` e `team-documentation`. Cada outro papel selecionado precisa de sua própria skill.
+- Aproveite os perfis existentes pelo ID do ambiente. Em uma retomada, confira perfis e habilidades antes de fazer alterações. Preserve as personalizações existentes. Se dois perfis puderem representar o mesmo papel, peça que a pessoa escolha entre eles.
+- Confirme por perfil qual skill foi ativada. Se o ambiente permite apenas executar papéis em uma única sessão, informe isso antes de oferecer o modo portátil.
+- Registre as etapas pendentes quando faltar uma ferramenta de provisionamento, a verificação do ambiente ou uma autorização exigida pelo aplicativo. Uma repetição retoma essas etapas.
+
+Em uma equipe persistente com todos os papéis, o resultado esperado é **9 perfis com 10 skills atribuídas**. Em uma instalação nova e em uma repetição, confira o mesmo vínculo por perfil. [Perfis do OpenBot](https://github.com/nightly-labs/openbot/blob/main/docs/architecture/agents.md#prompt-driven-agent-profiles) · [Agentes do OpenCode](https://opencode.ai/docs/agents/) · [Skills do OpenCode](https://opencode.ai/docs/skills/)
+
+## Integrações em validação
+
+- **Agentes.chat.** Revise o plano de importação, confirme as skills em cada perfil e configure o modelo do workspace. O Guildmaster usa o repasse nativo para encaminhar ao especialista e ao QA. [Importar agentes](https://agentes.chat/pt/docs/import) · [Repasse entre agentes](https://github.com/agentes-chat/agentes-chat/blob/main/docs/adr/0095-handoffs-come-back.md)
+- **Grok Bot.** Anexe o Markdown à conversa privada e peça ao Bot para aplicar o pacote. Confirme o Guildmaster como Bot principal e as skills correspondentes em cada Bot. A disponibilidade de criação e atribuição pelo próprio Bot precisa ser conferida no aplicativo. [Perfis](https://docs.grok.com/grok-bot/bots) · [Skills](https://docs.grok.com/grok-bot/skills-routines-and-automations) · [Repasse direto](https://docs.grok.com/grok-bot/chat-and-collaboration#let-bots-hand-work-off)
+
+No ambiente onde os agentes vão trabalhar, execute também `node "<kit>/install.mjs" --dir . --runtime portable --roles developer` com a mesma seleção. Isso instala o diagnóstico, a verificação de QA e a configuração da equipe. Dê aos perfis acesso ao mesmo projeto. Confira o ciclo com uma revisão reprovada, correção e novo aceite.

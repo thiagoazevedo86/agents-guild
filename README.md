@@ -1,0 +1,72 @@
+# Agents Guild
+
+Instale uma equipe de agentes em um projeto, converse com o **Gerente** e acompanhe o aceite de cada entrega pelo **QA**.
+
+Código disponível sob a [licença MIT](LICENSE). Site oficial em [agentsguild.veelix.com.br](https://agentsguild.veelix.com.br/).
+
+## Primeira instalação
+
+Você precisa de Node.js 22 ou superior, uma cópia local deste kit e acesso de escrita ao projeto de destino. Abra o terminal na raiz **do projeto que receberá a equipe**. Ajuste o caminho do exemplo para apontar para a sua cópia do kit.
+
+```powershell
+node --version
+git clone https://github.com/thiagoazevedo86/agent-guild.git ../agent-guild
+$kit = '../agent-guild'
+node "$kit/install.mjs" --ui
+```
+
+Abra no navegador o endereço local que o comando imprimir. Na tela, escolha o ambiente, marque os especialistas que quiser e clique em **Instalar equipe**. Gerente e QA já aparecem incluídos. Use `opencode` para OpenCode 1.x, `opencode-v2` para OpenCode V2 ou `portable` para ambientes que descobrem skills em `.agents/skills`. O modo de terminal continua disponível ao executar o comando sem `--ui`.
+
+Sem `--dir`, o kit usa o projeto reconhecido na área de trabalho ou a subpasta `agent-team-project`. Ao iniciar o instalador de dentro da pasta do próprio kit, ele usa `Agent Team Projects/agent-team-project` na sua pasta pessoal. Passe `--dir` para escolher outro destino.
+
+Para conduzir a instalação em chat, passe ao agente o caminho absoluto da [skill team-install](skills/team-install/SKILL.md) na cópia local do kit, por exemplo, `C:/projetos/agent-team-kit/skills/team-install/SKILL.md`. Ele usa os cartões de escolha do chat quando estiverem disponíveis. Na mesma máquina, também pode abrir a tela local do instalador. Ele aguarda sua escolha antes de instalar. A mesma instalação pode ser executada com opções explícitas:
+
+```powershell
+node "$kit/install.mjs" --list
+node "$kit/install.mjs" --dir . --runtime opencode --roles developer,ux-ui,video
+```
+
+O comando instala Gerente, QA, Desenvolvimento, UX/UI e Vídeo. Os outros papéis opcionais aparecem em `--list`. Para uma instalação mínima via CLI, use `--roles none`. Para incluir o Arquiteto de Agentes, selecione-o na tela ou acrescente `agent-architect` à lista de papéis. Ele desenha novos perfis, escreve suas skills e prepara os casos de teste para o QA.
+
+O instalador grava no projeto de destino as pastas completas das skills selecionadas. Para atualizar, repita a instalação com o mesmo ambiente e a mesma seleção. Arquivos idênticos são reutilizados e versões anteriores reconhecidas são atualizadas. Se houver personalizações em conflito, a instalação mostra os caminhos antes de gravar as atualizações.
+
+A instalação mostra os comandos detectados e as referências a consultar. Para repetir a leitura sem instalar, rode `node "$kit/install.mjs" --dir . --doctor`. No projeto instalado, `node .agent-team/doctor.mjs --json` lista os dados para o Gerente. O diagnóstico lê scripts Node e aponta configurações de outras stacks e da CI para revisão.
+
+O catálogo também mostra [modelos sugeridos por papel](docs/models.md). A instalação mantém a seleção de modelos do seu ambiente.
+
+## Verificação no ambiente
+
+A seleção é feita uma vez. A skill de instalação prepara o projeto e continua com a configuração e a conferência disponíveis no ambiente. Consulte a [verificação por ambiente](docs/install.md) ou o [guia para uma equipe existente no OpenBot](skills/team-install/references/openbot.md).
+
+## Agentes.chat e Grok Bot
+
+Gere um arquivo com a equipe escolhida usando `node "$kit/install.mjs" --dir . --runtime agentes-chat --roles developer` ou troque o ambiente por `grok-bot`. O instalador imprime o caminho em `.agent-team/exports/`. Consulte o [procedimento por plataforma](docs/install.md#integrações-em-validação).
+
+## Primeira tarefa
+
+- **OpenCode.** Abra o projeto instalado e selecione `team-manager` como agente principal da sessão.
+- **Portátil.** Abra o projeto num agente que carregue skills de `.agents/skills` e peça que use `team-manager`. A forma de invocar skills depende do ambiente.
+
+Com Desenvolvimento instalado, envie ao Gerente uma tarefa que caiba em uma rodada curta:
+
+> Corrija o cálculo do total quando a lista está vazia. Antes de implementar, registre um caso vazio e um caso com itens. Peça ao QA para executar os dois e me informe o resultado com as evidências.
+
+O Gerente registra os critérios, encaminha a tarefa, recebe o candidato e atualiza a documentação afetada. A [skill de documentação](skills/team-documentation/SKILL.md) acompanha o Gerente em toda instalação. O QA verifica a revisão, incluindo a documentação alterada, e devolve seu parecer. Se encontrar falha, o Gerente a encaminha ao responsável e pede nova verificação da versão corrigida. Se faltar uma ferramenta, acesso ou especialista necessário, o Gerente informa a pendência. Você continua conversando com o Gerente durante todo o ciclo. O registro da entrega guarda a fase e a próxima ação para retomar o trabalho em outra sessão.
+
+O mesmo fluxo atende UX/UI, Pesquisa, Segurança, Vídeo e Publicação. Para vídeo, combine o entregável no brief, como roteiro, storyboard ou corte final. Produzir e revisar um corte depende das ferramentas disponíveis no projeto.
+
+## O que foi verificado
+
+| Superfície | Resultado |
+| --- | --- |
+| Instalação interativa e por opções | Verificada localmente, incluindo a seleção e o tratamento de arquivos em conflito. |
+| OpenCode | OpenCode 1.19.6 e V2.4.6 reconheceram 9 perfis e 10 skills. Em 1.19.6, uma execução com respostas controladas verificou a retomada e o ciclo de correção e aceite entre sessões distintas. |
+| Portátil | Instalação das skills verificada. Descoberta e execução dependem do agente escolhido. |
+| OpenBot Desktop | Os arquivos foram verificados no modo portátil. A atribuição nativa de todas as skills ainda precisa de teste em uma sessão autenticada. |
+| Aceite | A demo local verificou a reprovação inicial, a correção, o aceite e a invalidação do parecer após mudanças no brief ou no candidato. |
+
+Use a [demo reproduzível](docs/demo.md) para testar o fluxo, o [guia de aceite](docs/qa.md) para conhecer o formato do parecer e a [validação das skills](docs/validacao-skills.md) para ver a comparação com a versão anterior.
+
+## Permissões no OpenCode
+
+O Gerente delega aos agentes instalados. QA, Segurança e Publicador têm leitura local e solicitação de autorização de shell no runtime, com edição por ferramentas bloqueada. O Prospector tem busca e leitura web e acesso de leitura às referências do próprio papel. QA pode precisar de comandos aprovados pelo ambiente para rodar testes ou produzir logs. Shell autorizado executa com as permissões disponíveis ao processo, por isso a revisão do candidato usa também as impressões digitais. Use as credenciais restritas ao destino aprovado para publicar. No perfil portátil, o agente hospedeiro aplica as permissões. [Permissões do OpenCode V2](https://opencode.ai/docs/permissions/) · [Diferenças entre V1 e V2](https://opencode.ai/docs/migrate-v1/)

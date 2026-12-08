@@ -1,0 +1,69 @@
+{
+  "roles": [
+    {
+      "id": "manager",
+      "label": "Gerente",
+      "description": "Recebe pedidos, coordena especialistas, mantém a documentação e apresenta o resultado da entrega.",
+      "required": true,
+      "benefit": "Você acompanha decisões e resultados em uma única conversa.",
+      "models": "GPT-6.2 Sol. Claude Opus 5.5 para planejamento complexo ou Gemini 4 Neon em um ambiente Google."
+    },
+    {
+      "id": "qa",
+      "label": "QA",
+      "description": "Revisa entregas e registra o aceite com evidências.",
+      "required": true,
+      "benefit": "Uma entrega só recebe aceite quando os critérios são verificados com evidências.",
+      "models": "GPT-6.2 Sol ou Claude Sonnet 5.5. Claude Opus 5.5 para casos difíceis."
+    },
+    {
+      "id": "developer",
+      "label": "Desenvolvimento",
+      "description": "Implementa e corrige mudanças de código.",
+      "benefit": "Escolha para criar funcionalidades, corrigir bugs ou evoluir o código existente.",
+      "models": "Claude Sonnet 5.5. GPT-6.2 Sol no dia a dia ou Claude Opus 5.5 para mudanças complexas."
+    },
+    {
+      "id": "ux-ui",
+      "label": "UX/UI",
+      "description": "Desenha fluxos e revisa interfaces.",
+      "benefit": "Escolha para criar ou melhorar telas, simplificar a navegação e cuidar da acessibilidade.",
+      "models": "Gemini 4 Neon com gemini-frontend-design. Claude Sonnet 5.5 para iterar e revisar telas."
+    },
+    {
+      "id": "prospector",
+      "label": "Prospector",
+      "description": "Pesquisa público, concorrentes e oportunidades.",
+      "benefit": "Escolha para embasar decisões de produto com fontes antes de investir na implementação.",
+      "models": "Grok 4.7 com busca habilitada. Gemini 4 Neon com busca como alternativa."
+    },
+    {
+      "id": "security",
+      "label": "Segurança",
+      "description": "Faz revisão defensiva de código, acessos e dados.",
+      "benefit": "Escolha quando o projeto lida com login, permissões, dados sensíveis ou dependências críticas.",
+      "models": "Claude Opus 5.5 para revisão defensiva."
+    },
+    {
+      "id": "publisher",
+      "label": "Publicador",
+      "description": "Prepara releases e publica nos destinos autorizados.",
+      "benefit": "Escolha para preparar prévias e releases com destino, versão e caminho de rollback definidos.",
+      "models": "Claude Haiku 5.5 para rotinas de release. GPT-6.2 Sol para investigar falhas ou rollback."
+    },
+    {
+      "id": "video",
+      "label": "Vídeo",
+      "description": "Planeja, produz e revisa materiais audiovisuais.",
+      "benefit": "Escolha se o projeto precisa de demos, tutoriais ou vídeos de lançamento.",
+      "models": "Gemini 4 Neon ou Claude Sonnet 5.5 para roteiro. Grok Imagine Video 1.5 ou Gemini Omni Flash para gerar clipes."
+    },
+    {
+      "id": "agent-architect",
+      "label": "Arquiteto de Agentes",
+      "description": "Desenha e configura agentes personalizados e suas skills.",
+      "benefit": "Escolha para adicionar um especialista à equipe ou organizar as responsabilidades de um agente existente.",
+      "models": "Claude Opus 5.5 para desenhar papéis complexos. GPT-6.2 Sol para configurações de rotina."
+    }
+  ]
+}
