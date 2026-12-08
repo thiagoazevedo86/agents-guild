@@ -2,6 +2,8 @@
 
 [Português (Brasil)](README.pt-BR.md)
 
+**Beta.** See [Environments](#environments) for the current verification status.
+
 Set up a team of AI agents for your project. Talk to the **Guildmaster**, who coordinates specialists and brings you the result after **QA** checks the delivery.
 
 Released under the [MIT licence](LICENSE). Explore the agents and build a team on the [Agents Guild website](https://agentsguild.veelix.com.br/).

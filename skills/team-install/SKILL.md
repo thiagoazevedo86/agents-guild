@@ -1,6 +1,6 @@
 ---
 name: team-install
-description: "Instala o Agent Team Kit em um projeto após apresentar os papéis disponíveis e coletar a seleção do usuário."
+description: "Instala o Agents Guild em um projeto após apresentar os papéis disponíveis e coletar a seleção do usuário."
 ---
 
 Conduza a instalação desde a seleção até a verificação no ambiente. Quando houver um ZIP novo, extraia-o e use o `install.mjs` e as referências dessa cópia durante toda a instalação.

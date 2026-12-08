@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+**Beta.** Consulte [o que foi verificado](#o-que-foi-verificado).
+
 Instale uma equipe de agentes em um projeto, converse com o **Gerente** e acompanhe o aceite de cada entrega pelo **QA**.
 
 Código disponível sob a [licença MIT](LICENSE). Site oficial em [agentsguild.veelix.com.br](https://agentsguild.veelix.com.br/).
@@ -21,7 +23,7 @@ Abra no navegador o endereço local que o comando imprimir. Na tela, escolha o a
 
 Sem `--dir`, o kit usa o projeto reconhecido na área de trabalho ou a subpasta `agent-team-project`. Ao iniciar o instalador de dentro da pasta do próprio kit, ele usa `Agent Team Projects/agent-team-project` na sua pasta pessoal. Passe `--dir` para escolher outro destino.
 
-Para conduzir a instalação em chat, passe ao agente o caminho absoluto da [skill team-install](skills/team-install/SKILL.md) na cópia local do kit, por exemplo, `C:/projetos/agent-team-kit/skills/team-install/SKILL.md`. Ele usa os cartões de escolha do chat quando estiverem disponíveis. Na mesma máquina, também pode abrir a tela local do instalador. Ele aguarda sua escolha antes de instalar. A mesma instalação pode ser executada com opções explícitas:
+Para conduzir a instalação em chat, passe ao agente o caminho da [skill team-install](skills/team-install/SKILL.md) na cópia local do kit. Ele usa os cartões de escolha do chat quando estiverem disponíveis. Na mesma máquina, também pode abrir a tela local do instalador. Ele aguarda sua escolha antes de instalar. A mesma instalação pode ser executada com opções explícitas:
 
 ```powershell
 node "$kit/install.mjs" --list
