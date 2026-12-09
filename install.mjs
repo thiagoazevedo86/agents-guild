@@ -1,3 +1,4 @@
+import { isUtf8 } from 'node:buffer';
 import { createHash, randomUUID } from 'node:crypto';
 import { lstat, mkdir, readFile, readdir, realpath, rename, unlink, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
@@ -8,6 +9,7 @@ import { parseArgs } from 'node:util';
 import { inspectProject, isProjectDirectory, showProject } from './doctor.mjs';
 
 import { createExport } from './platform-export.mjs';
+import { kitVersion, readNoticePreference, setNoticePreference } from './update-notices.mjs';
 
 const source = (file) => new URL(file, import.meta.url);
 const catalog = JSON.parse(await readFile(source('./catalog.json'), 'utf8'));
@@ -108,7 +110,13 @@ async function install() {
     list: { type: 'boolean' },
     doctor: { type: 'boolean' },
     ui: { type: 'boolean' },
+    version: { type: 'boolean' },
+    'update-notices': { type: 'string' },
   } });
+  if (values.version) {
+    console.log(kitVersion);
+    return;
+  }
   if (values.list) {
     for (const role of catalog.roles) {
       showRole(role, `${role.id} | ${role.label}${role.required ? ' (incluído sempre)' : ''}`);
@@ -121,18 +129,28 @@ async function install() {
   const diagnosis = await inspectProject(target);
   showProject(diagnosis);
   if (values.doctor) return;
+  const noticeOption = values['update-notices'];
+  if (noticeOption !== undefined && !['enable', 'disable'].includes(noticeOption)) {
+    throw new Error('Use --update-notices enable ou --update-notices disable.');
+  }
+  let noticePreference = noticeOption === undefined ? undefined : noticeOption === 'enable';
+  const existingNotices = values.ui || process.stdin.isTTY || noticeOption !== undefined
+    ? (await readNoticePreference(join(target, '.agent-team'))).enabled
+    : undefined;
   if (values.ui) {
     const { openSetup } = await import('./setup-ui.mjs');
     return openSetup({
       target, required, options, profiles,
       initialRuntime: values.runtime ?? 'portable',
       initialRoles: selectedRoles(values.roles),
-      install: (runtime, selection) => installTeam(target, runtime, selection),
+      initialNotices: noticePreference ?? existingNotices ?? false,
+      install: (runtime, selection, notices) => installTeam(target, runtime, selection, notices),
     });
   }
   let runtime = values.runtime;
   let selection = values.roles;
-  if (runtime === undefined || selection === undefined) {
+  const askNotices = process.stdin.isTTY && noticePreference === undefined && existingNotices === undefined;
+  if (runtime === undefined || selection === undefined || askNotices) {
     if (!process.stdin.isTTY) throw new Error('Em automação, informe --runtime e --roles.');
     const prompt = createInterface({ input: process.stdin, output: process.stdout });
     try {
@@ -151,12 +169,16 @@ async function install() {
           return options[index].id;
         }).join(',');
       }
+      if (askNotices) {
+        const choice = (await prompt.question('Quer receber avisos semanais quando houver uma nova versão? [s/N]: ')).trim().toLowerCase();
+        noticePreference = choice === 's' || choice === 'sim';
+      }
     } finally {
       prompt.close();
     }
   }
 
-  await installTeam(target, runtime, selectedRoles(selection));
+  await installTeam(target, runtime, selectedRoles(selection), noticePreference);
 }
 
 async function collectSkill(files, directory) {
@@ -192,6 +214,8 @@ async function applyInstallation(target, files) {
     const content = Buffer.from(value);
     const existing = await installedFile(target, path);
     if (existing?.equals(content)) continue;
+    if (existing && /\.(md|mjs|json)$/.test(path) && isUtf8(existing) && isUtf8(content) &&
+        existing.toString().replaceAll('\r\n', '\n') === content.toString().replaceAll('\r\n', '\n')) continue;
     const checksum = existing && createHash('sha256').update(existing).digest('hex');
     if (existing && !legacyFiles[path]?.includes(checksum)) {
       conflicts.push(join(target, path));
@@ -230,7 +254,7 @@ async function applyInstallation(target, files) {
   return changes.filter(({ existing }) => existing).length;
 }
 
-async function installTeam(target, runtime, selection) {
+async function installTeam(target, runtime, selection, noticePreference) {
   if (!profiles.some(({ id }) => id === runtime)) {
     throw new Error('Ambiente inválido. Use: ' + profiles.map(({ id }) => id).join(', ') + '.');
   }
@@ -248,6 +272,7 @@ async function installTeam(target, runtime, selection) {
     }, null, 2) + '\n'],
     ['.agent-team/check-qa.mjs', await readFile(source('./check-qa.mjs'), 'utf8')],
     ['.agent-team/doctor.mjs', await readFile(source('./doctor.mjs'), 'utf8')],
+    ['.agent-team/update-notices.mjs', await readFile(source('./update-notices.mjs'), 'utf8')],
   ]);
   await collectSkill(files, 'skills/team-documentation');
 
@@ -274,7 +299,7 @@ Carregue a skill ${id} no início do trabalho. ${instructions}
     const selectionName = roles.filter(role => !role.required).map(role => role.id).join('-') || 'essentials';
     const filename = runtime === 'agentes-chat' ? 'agentes-chat.json' : 'grok-bot.md';
     const path = '.agent-team/exports/' + selectionName + '/' + filename;
-    await applyInstallation(target, new Map([[path, createExport(runtime, roles, files)]]));
+    await applyInstallation(target, new Map([[path, createExport(runtime, roles, files, { version: kitVersion, noticePreference })]]));
     console.log('Arquivo gerado — ' + join(target, path));
     console.log(runtime === 'agentes-chat'
       ? 'No Agentes.chat, importe o JSON em Configurações › Importar e exportar e confirme os perfis e skills.'
@@ -283,6 +308,7 @@ Carregue a skill ${id} no início do trabalho. ${instructions}
   }
 
   const updated = await applyInstallation(target, files);
+  if (noticePreference !== undefined) await setNoticePreference(join(target, '.agent-team'), noticePreference);
   const installed = runtime === 'portable' ? 'Skills do projeto instaladas' : 'Perfis e skills gravados';
   console.log(`${installed} em ${target}: ${roles.map((role) => role.label).join(', ')}.`);
   if (updated) console.log(`Arquivos de versões anteriores atualizados: ${updated}.`);

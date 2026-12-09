@@ -31,7 +31,7 @@ async function readForm(request) {
   return new URLSearchParams(Buffer.concat(chunks).toString('utf8'));
 }
 
-export async function openSetup({ target, required, options, profiles, initialRuntime, initialRoles, install }) {
+export async function openSetup({ target, required, options, profiles, initialRuntime, initialRoles, initialNotices, install }) {
   const template = await readFile(new URL('./setup-ui.html', import.meta.url), 'utf8');
   const route = '/setup/' + randomBytes(24).toString('hex');
   const knownRoles = new Set(options.map((role) => role.id));
@@ -42,7 +42,7 @@ export async function openSetup({ target, required, options, profiles, initialRu
       title: escapeHtml(title), project: escapeHtml(target), content,
     })[key]);
   }
-  function form(runtime, selection, error = '') {
+  function form(runtime, selection, notices, error = '') {
     const selected = new Set(selection);
     const profileOptions = profiles.map(({ id, label }) =>
       '<option value="' + escapeHtml(id) + '"' + (id === runtime ? ' selected' : '') + '>' +
@@ -55,6 +55,11 @@ export async function openSetup({ target, required, options, profiles, initialRu
       required.map((role) => roleCard(role, selected)).join('') + '</div></fieldset>' +
       '<fieldset><legend>Especialistas opcionais</legend><div class="grid">' +
       options.map((role) => roleCard(role, selected)).join('') + '</div></fieldset>' +
+      '<fieldset><legend>Avisos de atualização</legend><label class="role">' +
+      '<input type="checkbox" name="update-notices" value="enable"' + (notices ? ' checked' : '') + '>' +
+      '<span class="role-text"><strong>Quero receber avisos de novas versões</strong>' +
+      '<span>O Guildmaster verifica no máximo uma vez por semana e só avisa quando houver uma versão mais recente.</span></span>' +
+      '</label></fieldset>' +
       '<div class="actions"><span>Para instalar só Gerente e QA, deixe as opções desmarcadas.</span>' +
       '<button type="submit">Preparar equipe</button></div></form>');
   }
@@ -88,7 +93,7 @@ export async function openSetup({ target, required, options, profiles, initialRu
       return respond(response, 404, '<h1>Página não encontrada</h1>');
     }
     if (request.method === 'GET' && !completed) {
-      return respond(response, 200, form(initialRuntime, initialRoles));
+      return respond(response, 200, form(initialRuntime, initialRoles, initialNotices));
     }
     if (request.method !== 'POST' || request.headers.origin !== 'http://' + host ||
         request.headers['content-type']?.split(';')[0] !== 'application/x-www-form-urlencoded') {
@@ -100,14 +105,15 @@ export async function openSetup({ target, required, options, profiles, initialRu
       const fields = await readForm(request);
       const runtime = fields?.get('runtime');
       const selection = fields?.getAll('role') ?? [];
+      const notices = fields?.get('update-notices') === 'enable';
       if (!profiles.some(({ id }) => id === runtime) || selection.some((id) => !knownRoles.has(id))) {
-        return respond(response, 400, form(initialRuntime, initialRoles, 'Selecione um ambiente e as opções disponíveis.'));
+        return respond(response, 400, form(initialRuntime, initialRoles, initialNotices, 'Selecione um ambiente e as opções disponíveis.'));
       }
       let installed;
       try {
-        installed = await install(runtime, selection);
+        installed = await install(runtime, selection, notices);
       } catch (error) {
-        return respond(response, 409, form(runtime, selection, error.message));
+        return respond(response, 409, form(runtime, selection, notices, error.message));
       }
       completed = true;
       respond(response, 200, result(installed));

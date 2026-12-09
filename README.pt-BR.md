@@ -46,6 +46,12 @@ A instalação mostra os comandos detectados e as referências a consultar. Para
 
 O catálogo também mostra [modelos sugeridos por papel](docs/models.md). A instalação mantém a seleção de modelos do seu ambiente.
 
+## Avisos de atualização opcionais
+
+Você pode aceitar na instalação ou pedir ao Guildmaster para ativar ou desativar depois. Quando você inicia uma conversa ou faz um novo pedido, ele consulta os releases públicos no GitHub no máximo uma vez a cada sete dias. Só avisa se encontrar uma versão mais recente que ainda não anunciou. A instalação da versão nova exige autorização separada.
+
+Na instalação local, use `--update-notices enable` ou `--update-notices disable`. Depois, use `node .agent-team/update-notices.mjs enable` ou `disable`. Repetir a instalação sem essa opção preserva a preferência. Perfis importados sem acesso ao verificador local precisam de memória privada persistente e acesso web. [Versões e notas de lançamento](https://github.com/thiagoazevedo86/agents-guild/releases)
+
 ## Verificação no ambiente
 
 A seleção é feita uma vez. A skill de instalação prepara o projeto e continua com a configuração e a conferência disponíveis no ambiente. Consulte a [verificação por ambiente](docs/install.md) ou o [guia para uma equipe existente no OpenBot](skills/team-install/references/openbot.md).

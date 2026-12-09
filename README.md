@@ -40,6 +40,12 @@ With `--dir .`, the installer writes to the current directory. Without `--dir`, 
 
 Repeat the command with the same environment and selection to update an installation. The installer reuses identical files, updates recognised versions and reports conflicts with customised files. Use `--doctor` to inspect the project before installing.
 
+## Optional update alerts
+
+You can opt in during setup or ask the Guildmaster to turn alerts on or off later. The Guildmaster checks public GitHub Releases at most once every seven days when you start a conversation or a new request. It stays silent unless it finds a newer version it has not already announced. Authorising an alert does not authorise an installation.
+
+For local installations, use `--update-notices enable` or `--update-notices disable` at setup, or run `node .agent-team/update-notices.mjs enable` or `disable` afterwards. Repeating setup without the option preserves your choice. Imported profiles without access to the local helper need private persistent memory and web access for checks. [Releases and release notes](https://github.com/thiagoazevedo86/agents-guild/releases)
+
 ## Environments
 
 | Environment | Setup and verification |

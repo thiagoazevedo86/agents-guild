@@ -24,7 +24,7 @@ function skill(markdownFiles, key) {
   ).join('') + '\n';
 }
 
-function profile(role, roster, runtime) {
+function profile(role, roster, runtime, { version, noticePreference }) {
   const key = 'team-' + role.id;
   const skills = role.id === 'manager' ? [key, 'team-documentation'] : [key];
   const delegation = runtime === 'agentes-chat'
@@ -38,6 +38,13 @@ function profile(role, roster, runtime) {
         'Encaminhe o mesmo brief e candidato ao QA. Em caso de reprovação, devolva ao responsável e peça um novo parecer para a revisão corrigida. Use a skill de documentação e preserve o aceite vinculado ao candidato.',
       ]
     : ['Receba trabalho do Guildmaster e devolva a ele a entrega ou o parecer, com revisão e evidências. Aguarde um pedido antes de começar.'];
+  if (role.id === 'manager' && version) {
+    workflow.push(
+      `Versão do pacote: ${version}. Avisos de novas versões ${noticePreference === true ? 'aceitos explicitamente' : 'desativados por padrão'}.`,
+      'Se a pessoa mudar a preferência, registre a escolha no projeto ou na memória persistente privada do Guildmaster. Se houver um projeto com .agent-team/update-notices.mjs e acesso ao arquivo, use o helper da skill team-manager e grave a escolha nele.',
+      'Sem o helper, faça a consulta somente se a pessoa aceitou e se houver memória persistente e acesso web. Registre a data da tentativa antes de consultar https://api.github.com/repos/thiagoazevedo86/agents-guild/releases/latest. Consulte no máximo uma vez a cada sete dias e somente ao iniciar uma conversa ou um pedido. Compare o tag estável numericamente com a versão do pacote e com a última já anunciada. Se houver uma versão nova ainda não anunciada, registre-a e mostre o link do release na conversa. Se faltar acesso, versão mais recente ou memória persistente, fique em silêncio. Não habilite rotinas em segundo plano nem instale atualizações sem autorização separada.',
+    );
+  }
   return {
     key,
     name: names[role.id],
@@ -56,8 +63,8 @@ function profile(role, roster, runtime) {
   };
 }
 
-export function createExport(runtime, roles, markdownFiles) {
-  const agents = roles.map(role => profile(role, roles, runtime));
+export function createExport(runtime, roles, markdownFiles, options = {}) {
+  const agents = roles.map(role => profile(role, roles, runtime, options));
   const keys = Array.from(new Set(agents.flatMap(agent => agent.skills)));
   const skills = keys.map(key => ({ key, markdown: skill(markdownFiles, key) }));
   if (runtime === 'agentes-chat') {
