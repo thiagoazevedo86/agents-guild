@@ -13,7 +13,7 @@ Released under the [MIT licence](LICENSE). Explore the agents and build a team o
 You need Git, Node.js 22 or later and write access to the project. Open a terminal in the root of the project that will use the team.
 
 ```sh
-git clone https://github.com/thiagoazevedo86/agent-guild.git ../agent-guild
+git clone https://github.com/thiagoazevedo86/agents-guild.git ../agent-guild
 node ../agent-guild/install.mjs --ui
 ```
 

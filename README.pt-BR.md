@@ -14,7 +14,7 @@ Você precisa de Node.js 22 ou superior, uma cópia local deste kit e acesso de 
 
 ```powershell
 node --version
-git clone https://github.com/thiagoazevedo86/agent-guild.git ../agent-guild
+git clone https://github.com/thiagoazevedo86/agents-guild.git ../agent-guild
 $kit = '../agent-guild'
 node "$kit/install.mjs" --ui
 ```
