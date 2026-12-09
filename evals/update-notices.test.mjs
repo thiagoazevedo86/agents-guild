@@ -77,7 +77,7 @@ test('install preserves update preferences and the installed checker can opt out
   assert.equal(execFileSync(process.execPath, [checker, 'check'], { encoding: 'utf8' }), '');
 });
 
-test('local setup form starts unchecked and records explicit consent', async () => {
+for (const enabled of [true, false]) test(`local setup confirms that notices are ${enabled ? 'enabled' : 'disabled'}`, async () => {
   const target = await mkdtemp(join(tmpdir(), 'guild-notice-ui-'));
   const child = spawn(process.execPath, [installer, '--dir', target, '--ui'], { stdio: ['ignore', 'pipe', 'ignore'] });
   try {
@@ -91,14 +91,17 @@ test('local setup form starts unchecked and records explicit consent', async () 
     assert.ok(url);
     const form = await (await fetch(url)).text();
     assert.match(form, /name="update-notices" value="enable">/);
+    const fields = new URLSearchParams({ runtime: 'portable' });
+    if (enabled) fields.set('update-notices', 'enable');
     const result = await fetch(url, {
       method: 'POST',
       headers: { Origin: new URL(url).origin },
-      body: new URLSearchParams({ runtime: 'portable', 'update-notices': 'enable' }),
+      body: fields,
     });
     assert.equal(result.status, 200);
-    await result.text();
-    assert.equal((await readNoticePreference(join(target, '.agent-team'))).enabled, true);
+    const status = enabled ? 'ativados' : 'desativados';
+    assert.ok((await result.text()).includes(`Avisos de novas versões ${status}.`));
+    assert.equal((await readNoticePreference(join(target, '.agent-team'))).enabled, enabled);
   } finally {
     child.kill();
   }

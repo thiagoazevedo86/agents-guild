@@ -63,17 +63,20 @@ export async function openSetup({ target, required, options, profiles, initialRu
       '<div class="actions"><span>Para instalar só Gerente e QA, deixe as opções desmarcadas.</span>' +
       '<button type="submit">Preparar equipe</button></div></form>');
   }
-  function result({ roles, runtime, artifact }) {
+  function result({ roles, runtime, artifact }, notices) {
+    const noticeStatus = 'Avisos de novas versões ' + (notices ? 'ativados' : 'desativados');
     if (artifact) {
       const next = runtime === 'agentes-chat' ? 'Importe o JSON em Configurações › Importar e exportar no Agentes.chat.' :
         'Anexe o Markdown ao Bot principal do Grok Bot e peça para aplicar o pacote.';
-      return page('Pacote preparado', '<p><code>' + escapeHtml(artifact) + '</code></p><p>' + next + '</p>');
+      return page('Pacote preparado', '<p><code>' + escapeHtml(artifact) + '</code></p>' +
+        '<p>' + noticeStatus + ' nas instruções do pacote.</p><p>' + next + '</p>');
     }
     const portable = runtime === 'portable';
     const heading = portable ? 'Skills do projeto instaladas' : 'Perfis e skills gravados';
     const next = portable ? 'Confirme a descoberta das skills e a atribuição aos perfis no seu aplicativo.' :
       'Abra o projeto no OpenCode, confira os perfis e selecione <code>team-manager</code>.';
     return page(heading, '<p>' + roles.map((role) => escapeHtml(role.label)).join(', ') + '.</p>' +
+      '<p>' + noticeStatus + '.</p>' +
       '<p>' + next + '</p>' +
       '<p>Você pode fechar esta aba.</p>');
   }
@@ -116,7 +119,7 @@ export async function openSetup({ target, required, options, profiles, initialRu
         return respond(response, 409, form(runtime, selection, notices, error.message));
       }
       completed = true;
-      respond(response, 200, result(installed));
+      respond(response, 200, result(installed, notices));
       server.close();
     } catch {
       if (!response.headersSent) respond(response, 400, '<h1>Não foi possível ler a seleção</h1>');

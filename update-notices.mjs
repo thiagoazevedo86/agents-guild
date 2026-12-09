@@ -4,7 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as wait } from 'node:timers/promises';
 
-export const kitVersion = '0.1.0';
+export const kitVersion = '0.1.1';
 const repo = 'thiagoazevedo86/agents-guild';
 const latestRelease = `https://api.github.com/repos/${repo}/releases/latest`;
 const week = 7 * 24 * 60 * 60 * 1000;
