@@ -1,6 +1,8 @@
 # Instalação automática da equipe
 
-A pessoa seleciona a equipe uma vez. O agente que conduz a instalação prepara o projeto, provisiona os perfis e verifica a atribuição das skills no ambiente escolhido.
+Comece pelo [prompt de instalação do site](https://agentsguild.veelix.com.br/pt/#install). Cole o texto na conversa com seu agente e escolha os especialistas ali. Guildmaster e Ser QA já vêm incluídos. O agente prepara o projeto, configura os perfis e confere as skills conforme os recursos do ambiente.
+
+Se o aplicativo pedir um arquivo, abra [Instalar por arquivo](https://agentsguild.veelix.com.br/pt/#installation-files). No Grok Bot, anexe o catálogo `grok-bot.md` ao Bot principal e escolha os especialistas na conversa. No Agentes.chat, o `agentes-chat.json` inicial contém Guildmaster e Ser QA. Para importar especialistas, peça ao agente um JSON com a equipe escolhida e revise o plano de importação. Os modos `agentes-chat` e `grok-bot` do instalador também geram arquivos com uma seleção explícita.
 
 | Ambiente | Arquivos do kit | Como concluir no ambiente |
 | --- | --- | --- |

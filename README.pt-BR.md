@@ -4,13 +4,21 @@
 
 **Beta.** Consulte [o que foi verificado](#o-que-foi-verificado).
 
-Instale uma equipe de agentes em um projeto, converse com o **Gerente** e acompanhe o aceite de cada entrega pelo **QA**.
+Instale uma equipe de agentes em um projeto, converse com o **Guildmaster** e acompanhe o aceite de cada entrega pelo **QA**.
 
-Código disponível sob a [licença MIT](LICENSE). Site oficial em [agentsguild.veelix.com.br](https://agentsguild.veelix.com.br/).
+Código disponível sob a [licença MIT](LICENSE). Site oficial em [agentsguild.veelix.com.br](https://agentsguild.veelix.com.br/pt/).
 
 ## Primeira instalação
 
-Você precisa de Node.js 22 ou superior, uma cópia local deste kit e acesso de escrita ao projeto de destino. Abra o terminal na raiz **do projeto que receberá a equipe**. Ajuste o caminho do exemplo para apontar para a sua cópia do kit.
+1. Abra a [página de instalação](https://agentsguild.veelix.com.br/pt/#install), clique em **Copiar prompt de instalação** e cole o texto na conversa com o agente que você já usa no projeto.
+2. Escolha os especialistas quando o agente perguntar. Guildmaster e Ser QA já vêm incluídos. Confira se os perfis e as skills instalados aparecem no aplicativo.
+3. Ao concluir, use **Copiar primeira missão** no site e envie o pedido ao Guildmaster.
+
+Se o aplicativo pedir um arquivo, abra [Instalar por arquivo](https://agentsguild.veelix.com.br/pt/#installation-files). Anexe `grok-bot.md` à conversa com o Bot principal do Grok Bot e escolha os especialistas ali. O JSON inicial `agentes-chat.json` importa Guildmaster e Ser QA. Para incluir especialistas no Agentes.chat, peça ao agente instalador que gere um JSON com a equipe escolhida e revise o arquivo em **Configurações › Importar e exportar**.
+
+## Instalação local
+
+Você precisa de Node.js 22 ou superior, acesso de escrita ao projeto de destino e Git para clonar o kit. Se já tiver uma cópia local, use o caminho dela. Abra o terminal na raiz **do projeto que receberá a equipe**.
 
 ```powershell
 node --version
@@ -23,7 +31,7 @@ Abra no navegador o endereço local que o comando imprimir. Na tela, escolha o a
 
 Sem `--dir`, o kit usa o projeto reconhecido na área de trabalho ou a subpasta `agent-team-project`. Ao iniciar o instalador de dentro da pasta do próprio kit, ele usa `Agent Team Projects/agent-team-project` na sua pasta pessoal. Passe `--dir` para escolher outro destino.
 
-Para conduzir a instalação em chat, passe ao agente o caminho da [skill team-install](skills/team-install/SKILL.md) na cópia local do kit. Ele usa os cartões de escolha do chat quando estiverem disponíveis. Na mesma máquina, também pode abrir a tela local do instalador. Ele aguarda sua escolha antes de instalar. A mesma instalação pode ser executada com opções explícitas:
+Se o agente precisar usar uma cópia local do kit, indique o caminho da [skill team-install](skills/team-install/SKILL.md). A instalação também pode ser executada com opções explícitas.
 
 ```powershell
 node "$kit/install.mjs" --list
