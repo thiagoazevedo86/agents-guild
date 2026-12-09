@@ -58,7 +58,7 @@ A seleção é feita uma vez. A skill de instalação prepara o projeto e contin
 
 ## Agentes.chat e Grok Bot
 
-Gere um arquivo com a equipe escolhida usando `node "$kit/install.mjs" --dir . --runtime agentes-chat --roles developer` ou troque o ambiente por `grok-bot`. O instalador imprime o caminho em `.agent-team/exports/`. Consulte o [procedimento por plataforma](docs/install.md#integrações-em-validação).
+Gere um arquivo com a equipe escolhida usando `node "$kit/install.mjs" --dir . --runtime agentes-chat --roles developer` ou troque o ambiente por `grok-bot`. O instalador imprime o caminho exato em `.agent-team/exports/<equipe>/<versão>/`. Uma nova versão fica ao lado das anteriores. Repetir a mesma versão reaproveita o arquivo idêntico e aponta eventuais conflitos com edições feitas por você. Consulte o [procedimento por plataforma](docs/install.md#integrações-em-validação) e o [teste de aceite](docs/install.md#teste-de-aceite-no-aplicativo).
 
 ## Primeira tarefa
 

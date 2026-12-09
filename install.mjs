@@ -298,7 +298,7 @@ Carregue a skill ${id} no início do trabalho. ${instructions}
   if (runtime === 'agentes-chat' || runtime === 'grok-bot') {
     const selectionName = roles.filter(role => !role.required).map(role => role.id).join('-') || 'essentials';
     const filename = runtime === 'agentes-chat' ? 'agentes-chat.json' : 'grok-bot.md';
-    const path = '.agent-team/exports/' + selectionName + '/' + filename;
+    const path = `.agent-team/exports/${selectionName}/v${kitVersion}/${filename}`;
     await applyInstallation(target, new Map([[path, createExport(runtime, roles, files, { version: kitVersion, noticePreference })]]));
     console.log('Arquivo gerado — ' + join(target, path));
     console.log(runtime === 'agentes-chat'

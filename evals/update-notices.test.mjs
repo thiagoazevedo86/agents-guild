@@ -115,7 +115,7 @@ test('Grok Bot and Agentes.chat exports carry the choice to the Guildmaster', as
       ['disable', 'developer', 'developer', 'desativados por padrão'],
     ]) {
       execFileSync(process.execPath, [installer, '--dir', target, '--runtime', runtime, '--roles', roles, '--update-notices', choice]);
-      const exported = await readFile(join(target, '.agent-team', 'exports', selection, filename), 'utf8');
+      const exported = await readFile(join(target, '.agent-team', 'exports', selection, 'v' + kitVersion, filename), 'utf8');
       const profile = runtime === 'agentes-chat' ? JSON.parse(exported).agents[0].instructions : exported.split('\n### Ser QA')[0];
       assert.ok(profile.includes(`Versão do pacote: ${kitVersion}. Avisos de novas versões ${expected}.`));
       assert.match(profile, /no máximo uma vez a cada sete dias/);

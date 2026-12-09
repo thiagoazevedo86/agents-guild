@@ -31,4 +31,16 @@ Em uma equipe persistente com todos os papéis, o resultado esperado é **9 perf
 - **Agentes.chat.** Revise o plano de importação, confirme as skills em cada perfil e configure o modelo do workspace. O Guildmaster usa o repasse nativo para encaminhar ao especialista e ao QA. [Importar agentes](https://agentes.chat/pt/docs/import) · [Repasse entre agentes](https://github.com/agentes-chat/agentes-chat/blob/main/docs/adr/0095-handoffs-come-back.md)
 - **Grok Bot.** Anexe o Markdown à conversa privada e peça ao Bot para aplicar o pacote. Confirme o Guildmaster como Bot principal e as skills correspondentes em cada Bot. A disponibilidade de criação e atribuição pelo próprio Bot precisa ser conferida no aplicativo. [Perfis](https://docs.grok.com/grok-bot/bots) · [Skills](https://docs.grok.com/grok-bot/skills-routines-and-automations) · [Repasse direto](https://docs.grok.com/grok-bot/chat-and-collaboration#let-bots-hand-work-off)
 
+Use o arquivo do caminho mostrado pelo instalador, como `.agent-team/exports/developer/v0.1.2/grok-bot.md`. As exportações anteriores ficam disponíveis no projeto. Para atualizar perfis existentes, confirme no aplicativo como a importação trata perfis com o mesmo papel antes de aplicá-la.
+
 No ambiente onde os agentes vão trabalhar, execute também `node "<kit>/install.mjs" --dir . --runtime portable --roles developer` com a mesma seleção. Isso instala o diagnóstico, a verificação de QA e a configuração da equipe. Dê aos perfis acesso ao mesmo projeto. Confira o ciclo com uma revisão reprovada, correção e novo aceite.
+
+## Teste de aceite no aplicativo
+
+Use uma área de teste autenticada e um projeto descartável. O exemplo de total de lista da [demo](demo.md) já tem um caso que falha antes da correção.
+
+1. Instale Guildmaster, Ser Developer e Ser QA. Confirme no aplicativo três perfis e quatro skills atribuídas e ativas, incluindo `team-manager` e `team-documentation` no Guildmaster.
+2. Envie o pedido da demo ao Guildmaster. Registre a sessão que recebeu a primeira revisão, o teste que falhou, a correção entregue pelo Desenvolvedor e o novo parecer de QA da versão corrigida. O Guildmaster só deve informar o aceite depois de conferir o parecer final.
+3. Repita com a equipe completa e confirme nove perfis e dez skills. Aplique a revisão nova em perfis de teste existentes e confira os mesmos IDs, a revisão ativa das skills e a ausência de perfis duplicados.
+
+Registre o ambiente, a versão, os perfis e as evidências. O ambiente passa para **validado** quando as três etapas passarem. Em caso de bloqueio, registre a etapa e o acesso ou recurso que falta.

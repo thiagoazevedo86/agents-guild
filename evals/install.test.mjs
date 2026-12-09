@@ -1,16 +1,18 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, readFile, readdir, stat, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { kitVersion } from '../update-notices.mjs';
 
 const kit = fileURLToPath(new URL('../', import.meta.url));
 const { roles } = JSON.parse(await readFile(join(kit, 'catalog.json'), 'utf8'));
 const selection = roles.filter(({ required }) => !required).map(({ id }) => id).join(',');
 const ids = [...roles.map(({ id }) => 'team-' + id), 'team-documentation'].sort();
 const baseline = process.env.AGENT_TEAM_BASELINE;
+const version = 'v' + kitVersion;
 
 function install(source, dir, runtime, expected = 0, chosen = selection) {
   const result = spawnSync(process.execPath, [join(source, 'install.mjs'), '--dir', dir, '--runtime', runtime, '--roles', chosen],
@@ -40,7 +42,7 @@ async function expectSkills(dir, names) {
 test('Agentes.chat exports profile assignments and complete skill text', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'guild-import-'));
   install(kit, dir, 'agentes-chat', 0, 'developer');
-  const path = join(dir, '.agent-team', 'exports', 'developer', 'agentes-chat.json');
+  const path = join(dir, '.agent-team', 'exports', 'developer', version, 'agentes-chat.json');
   const bundle = JSON.parse(await readFile(path, 'utf8'));
   assert.equal(bundle.format, 'agenteschat.bundle');
   assert.equal(bundle.version, 1);
@@ -67,13 +69,34 @@ test('Agentes.chat exports profile assignments and complete skill text', async (
 test('Grok Bot exports a private setup package for all selected agents', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'guild-grok-'));
   install(kit, dir, 'grok-bot');
-  const path = join(dir, '.agent-team', 'exports', selection.replaceAll(',', '-'), 'grok-bot.md');
+  const path = join(dir, '.agent-team', 'exports', selection.replaceAll(',', '-'), version, 'grok-bot.md');
   const guide = await readFile(path, 'utf8');
   assert.equal(guide.split('## Perfis')[1].split('## Skills')[0].match(/^### /gm).length, 9);
   assert.equal(guide.split('## Skills')[1].match(/^### team-/gm).length, 10);
   assert.match(guide, /envio direto entre Bots pessoais/);
   assert.match(guide, /biblioteca privada de skills/);
   await assert.rejects(stat(join(dir, '.opencode')), { code: 'ENOENT' });
+});
+
+test('new cloud exports keep unversioned and older versioned packages', async () => {
+  for (const [runtime, filename] of [['grok-bot', 'grok-bot.md'], ['agentes-chat', 'agentes-chat.json']]) {
+    const dir = await mkdtemp(join(tmpdir(), 'guild-export-versions-'));
+    const folder = join(dir, '.agent-team', 'exports', 'developer');
+    const previous = join(folder, 'v0.1.1');
+    await mkdir(previous, { recursive: true });
+    const oldUnversioned = join(folder, filename);
+    const oldVersioned = join(previous, filename);
+    await writeFile(oldUnversioned, 'exportação anterior');
+    await writeFile(oldVersioned, 'exportação anterior com versão');
+
+    const output = join(folder, version, filename);
+    assert.ok(install(kit, dir, runtime, 0, 'developer').stdout.includes(output));
+    const before = await stat(output);
+    install(kit, dir, runtime, 0, 'developer');
+    assert.equal((await stat(output)).mtimeMs, before.mtimeMs);
+    assert.equal(await readFile(oldUnversioned, 'utf8'), 'exportação anterior');
+    assert.equal(await readFile(oldVersioned, 'utf8'), 'exportação anterior com versão');
+  }
 });
 
 for (const runtime of ['portable', 'opencode', 'opencode-v2']) {

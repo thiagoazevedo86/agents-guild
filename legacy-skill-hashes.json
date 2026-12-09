@@ -1,7 +1,9 @@
 {
   ".agent-team/update-notices.mjs": [
     "1626a7c78ea7786789679ecd51e8ed7528c62124e0dfd8d52e356dbe10305639",
-    "1f1b45ad4357d27dbef8a990373948ceb552a034af7845fdf26d44f3656468b5"
+    "1f1b45ad4357d27dbef8a990373948ceb552a034af7845fdf26d44f3656468b5",
+    "c6b81d695b87c3f02a151da573d6cc63a2b9c690ce20aa5029dab4bf0ea7603b",
+    "2214289cd93b0fe57ad0e31aa8d86f2794b85f320144149d38cbb4edd74fcb56"
   ],
   ".agents/skills/team-agent-architect/SKILL.md": [
     "d5bd7ddca46b3db8227313a80e319ba0381b6baf2ce97ba8083e8baf85fdb8b7"

@@ -56,7 +56,7 @@ For local installations, use `--update-notices enable` or `--update-notices disa
 | Agentes.chat | Use `agentes-chat` to generate the workspace JSON with the selected agents and skill assignments. Review and confirm the import in the app. |
 | Grok Bot | Use `grok-bot` to generate the Markdown setup package. Attach it in the primary Bot chat and verify the personal Bots and their skills. |
 
-For Agentes.chat and Grok Bot, the installer prints the export path under `.agent-team/exports/`. File generation has been verified from a public clone. In-app setup and handoffs still need end-to-end verification. See the [installation guide in Portuguese](docs/install.md).
+For Agentes.chat and Grok Bot, the installer prints the exact export path under `.agent-team/exports/<team>/<version>/`. A new release writes alongside earlier exports. Repeating the same release reuses identical files and reports conflicting edits. File generation has been verified. In-app setup, handoffs, and updating existing profiles still need end-to-end verification. See the [installation guide and acceptance test](docs/install.md#teste-de-aceite-no-aplicativo) in Portuguese.
 
 ## First task
 
