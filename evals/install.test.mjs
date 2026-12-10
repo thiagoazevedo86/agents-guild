@@ -51,6 +51,9 @@ test('Agentes.chat exports profile assignments and complete skill text', async (
     ['team-qa', ['team-qa']],
     ['team-developer', ['team-developer']],
   ]);
+  assert.deepEqual(bundle.agents.map(({ handle, name }) => [handle, name]), [
+    ['team-manager', 'Guildmaster'], ['team-qa', 'Sir QA'], ['team-developer', 'Sir Developer'],
+  ]);
   assert.match(bundle.agents[0].instructions, /tell_agent/);
   assert(bundle.agents.every(agent => agent.model === null && agent.approvals === 'always'));
   assert.deepEqual(bundle.routines, []);
@@ -71,7 +74,9 @@ test('Grok Bot exports a private setup package for all selected agents', async (
   install(kit, dir, 'grok-bot');
   const path = join(dir, '.agent-team', 'exports', selection.replaceAll(',', '-'), version, 'grok-bot.md');
   const guide = await readFile(path, 'utf8');
-  assert.equal(guide.split('## Perfis')[1].split('## Skills')[0].match(/^### /gm).length, 9);
+  const profiles = guide.split('## Perfis')[1].split('## Skills')[0];
+  assert.deepEqual(profiles.match(/^### .+$/gm), roles.map(({ id, label }) => `### ${label} (team-${id})`));
+  assert.equal(profiles.match(/^### Sir /gm).length, 8);
   assert.equal(guide.split('## Skills')[1].match(/^### team-/gm).length, 10);
   assert.match(guide, /envio direto entre Bots pessoais/);
   assert.match(guide, /biblioteca privada de skills/);
@@ -82,7 +87,7 @@ test('new cloud exports keep unversioned and older versioned packages', async ()
   for (const [runtime, filename] of [['grok-bot', 'grok-bot.md'], ['agentes-chat', 'agentes-chat.json']]) {
     const dir = await mkdtemp(join(tmpdir(), 'guild-export-versions-'));
     const folder = join(dir, '.agent-team', 'exports', 'developer');
-    const previous = join(folder, 'v0.1.1');
+    const previous = join(folder, 'v0.1.2');
     await mkdir(previous, { recursive: true });
     const oldUnversioned = join(folder, filename);
     const oldVersioned = join(previous, filename);

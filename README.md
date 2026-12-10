@@ -11,10 +11,10 @@ Released under the [MIT licence](LICENSE). Explore the agents and build a team o
 ## Quick start
 
 1. Open the [installation page](https://agentsguild.veelix.com.br/?lang=en#install) and select **Copy installation prompt**. Paste it into the chat with the agent you already use for your project.
-2. Choose your specialists when the agent asks. Guildmaster and Ser QA are included. Confirm that the installed profiles and skills appear in your app.
+2. Choose your specialists when the agent asks. Guildmaster and Sir QA are included. Confirm that the installed profiles and skills appear in your app.
 3. When setup is complete, use **Copy first mission** on the site and send the request to the Guildmaster.
 
-If your app asks for a file, open [Install from a file](https://agentsguild.veelix.com.br/?lang=en#installation-files). Attach `grok-bot.md` in your main Grok Bot chat and choose specialists there. The starter `agentes-chat.json` imports Guildmaster and Ser QA. To add specialists in Agentes.chat, ask the installing agent to generate a JSON file for the team you chose, then review it in **Settings › Import and export**.
+If your app asks for a file, open [Install from a file](https://agentsguild.veelix.com.br/?lang=en#installation-files). Attach `grok-bot.md` in your main Grok Bot chat and choose specialists there. The starter `agentes-chat.json` imports Guildmaster and Sir QA. To add specialists in Agentes.chat, ask the installing agent to generate a JSON file for the team you chose, then review it in **Settings › Import and export**.
 
 ## Local installation
 
@@ -25,7 +25,7 @@ git clone https://github.com/thiagoazevedo86/agents-guild.git ../agent-guild
 node ../agent-guild/install.mjs --ui
 ```
 
-Open the local address printed in the terminal. The local installer is in Brazilian Portuguese. Choose your environment and specialists, then select **Preparar equipe** (Prepare team). Guildmaster and Ser QA are included.
+Open the local address printed in the terminal. The local installer is in Brazilian Portuguese. Choose your environment and specialists, then select **Preparar equipe** (Prepare team). Guildmaster and Sir QA are included.
 
 To install from the command line, list the available roles and pass the IDs of the specialists you want:
 
@@ -34,11 +34,13 @@ node ../agent-guild/install.mjs --list
 node ../agent-guild/install.mjs --dir . --runtime opencode --roles developer,ux-ui,video
 ```
 
-Use `--roles none` for Guildmaster and Ser QA. Use `agent-architect` to add the specialist who designs agents and their skills. If an agent needs to work from a local copy of the kit, point it to the [team-install skill](skills/team-install/SKILL.md).
+Use `--roles none` for Guildmaster and Sir QA. Use `agent-architect` to add the specialist who designs agents and their skills. If an agent needs to work from a local copy of the kit, point it to the [team-install skill](skills/team-install/SKILL.md).
 
 With `--dir .`, the installer writes to the current directory. Without `--dir`, it detects the project or creates an `agent-team-project` subfolder. If you run it from the kit itself, the default destination is `Agent Team Projects/agent-team-project` under your home directory.
 
 Repeat the command with the same environment and selection to update an installation. The installer reuses identical files, updates recognised versions and reports conflicts with customised files. Use `--doctor` to inspect the project before installing.
+
+Version 0.1.3 corrects the agents’ display titles to **Sir**, such as **Sir QA** and **Sir Developer**. Agent IDs and skill assignments stay the same. When updating a workspace, reuse the existing profiles and check that their display titles match the new package.
 
 ## Optional update alerts
 
@@ -62,7 +64,7 @@ For Agentes.chat and Grok Bot, the installer prints the exact export path under 
 ### Orca via OpenCode V2
 
 1. Open your project in Orca and launch OpenCode V2 in its terminal. On the [installation page](https://agentsguild.veelix.com.br/?lang=en#install), choose **Orca via OpenCode V2** and paste the installation prompt into OpenCode. For CLI setup, use `--runtime opencode-v2` from the project directory.
-2. Select `team-manager` in OpenCode V2 in the Orca terminal. To try the reviewed workflow, include **Ser Developer** during setup and send the Guildmaster your first task.
+2. Select `team-manager` in OpenCode V2 in the Orca terminal. To try the reviewed workflow, include **Sir Developer** during setup and send the Guildmaster your first task.
 
 The complete workflow ran with a live model in the Orca 1.4.304 terminal on WSL 2 with OpenCode 2.5.1. QA rejected the first candidate, Development corrected it, QA approved the new revision, and the Guildmaster validated the final verdict. The full installation produced nine profiles and ten skills. In Orca’s native chat, verification covered session launch and loading the Guildmaster skill. [Orca WSL hosts](https://orca.dev/docs/wsl-hosts)
 

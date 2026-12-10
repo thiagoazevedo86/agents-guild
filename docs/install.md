@@ -1,8 +1,8 @@
 # Instalação automática da equipe
 
-Comece pelo [prompt de instalação do site](https://agentsguild.veelix.com.br/pt/#install). Cole o texto na conversa com seu agente e escolha os especialistas ali. Guildmaster e Ser QA já vêm incluídos. O agente prepara o projeto, configura os perfis e confere as skills conforme os recursos do ambiente.
+Comece pelo [prompt de instalação do site](https://agentsguild.veelix.com.br/pt/#install). Cole o texto na conversa com seu agente e escolha os especialistas ali. Guildmaster e Sir QA já vêm incluídos. O agente prepara o projeto, configura os perfis e confere as skills conforme os recursos do ambiente.
 
-Se o aplicativo pedir um arquivo, abra [Instalar por arquivo](https://agentsguild.veelix.com.br/pt/#installation-files). No Grok Bot, anexe o catálogo `grok-bot.md` ao Bot principal e escolha os especialistas na conversa. No Agentes.chat, o `agentes-chat.json` inicial contém Guildmaster e Ser QA. Para importar especialistas, peça ao agente um JSON com a equipe escolhida e revise o plano de importação. Os modos `agentes-chat` e `grok-bot` do instalador também geram arquivos com uma seleção explícita.
+Se o aplicativo pedir um arquivo, abra [Instalar por arquivo](https://agentsguild.veelix.com.br/pt/#installation-files). No Grok Bot, anexe o catálogo `grok-bot.md` ao Bot principal e escolha os especialistas na conversa. No Agentes.chat, o `agentes-chat.json` inicial contém Guildmaster e Sir QA. Para importar especialistas, peça ao agente um JSON com a equipe escolhida e revise o plano de importação. Os modos `agentes-chat` e `grok-bot` do instalador também geram arquivos com uma seleção explícita.
 
 | Ambiente | Arquivos do kit | Como concluir no ambiente |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Em uma equipe persistente com todos os papéis, o resultado esperado é **9 perf
 - **Agentes.chat.** Revise o plano de importação, confirme as skills em cada perfil e configure o modelo do workspace. O Guildmaster usa o repasse nativo para encaminhar ao especialista e ao QA. [Importar agentes](https://agentes.chat/pt/docs/import) · [Repasse entre agentes](https://github.com/agentes-chat/agentes-chat/blob/main/docs/adr/0095-handoffs-come-back.md)
 - **Grok Bot.** Anexe o Markdown à conversa privada e peça ao Bot para aplicar o pacote. Confirme o Guildmaster como Bot principal e as skills correspondentes em cada Bot. A disponibilidade de criação e atribuição pelo próprio Bot precisa ser conferida no aplicativo. [Perfis](https://docs.grok.com/grok-bot/bots) · [Skills](https://docs.grok.com/grok-bot/skills-routines-and-automations) · [Repasse direto](https://docs.grok.com/grok-bot/chat-and-collaboration#let-bots-hand-work-off)
 
-Use o arquivo do caminho mostrado pelo instalador, como `.agent-team/exports/developer/v0.1.2/grok-bot.md`. As exportações anteriores ficam disponíveis no projeto. Para atualizar perfis existentes, confirme no aplicativo como a importação trata perfis com o mesmo papel antes de aplicá-la.
+Use o arquivo do caminho mostrado pelo instalador, como `.agent-team/exports/developer/v0.1.3/grok-bot.md`. As exportações anteriores ficam disponíveis no projeto. Ao atualizar, confirme no aplicativo que os perfis existentes serão reaproveitados pelo mesmo ID. Se o aplicativo mantiver o título antigo, renomeie o perfil existente para o título do pacote.
 
 No ambiente onde os agentes vão trabalhar, execute também `node "<kit>/install.mjs" --dir . --runtime portable --roles developer` com a mesma seleção. Isso instala o diagnóstico, a verificação de QA e a configuração da equipe. Dê aos perfis acesso ao mesmo projeto. Confira o ciclo com uma revisão reprovada, correção e novo aceite.
 
@@ -40,7 +40,7 @@ No ambiente onde os agentes vão trabalhar, execute também `node "<kit>/install
 
 Use uma área de teste autenticada e um projeto descartável. O exemplo de total de lista da [demo](demo.md) já tem um caso que falha antes da correção.
 
-1. Instale Guildmaster, Ser Developer e Ser QA. Confirme no aplicativo três perfis e quatro skills atribuídas e ativas, incluindo `team-manager` e `team-documentation` no Guildmaster.
+1. Instale Guildmaster, Sir Developer e Sir QA. Confirme no aplicativo três perfis e quatro skills atribuídas e ativas, incluindo `team-manager` e `team-documentation` no Guildmaster.
 2. Envie o pedido da demo ao Guildmaster. Registre a sessão que recebeu a primeira revisão, o teste que falhou, a correção entregue pelo Desenvolvedor e o novo parecer de QA da versão corrigida. O Guildmaster só deve informar o aceite depois de conferir o parecer final.
 3. Repita com a equipe completa e confirme nove perfis e dez skills. Aplique a revisão nova em perfis de teste existentes e confira os mesmos IDs, a revisão ativa das skills e a ausência de perfis duplicados.
 

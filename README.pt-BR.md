@@ -11,10 +11,10 @@ Código disponível sob a [licença MIT](LICENSE). Site oficial em [agentsguild.
 ## Primeira instalação
 
 1. Abra a [página de instalação](https://agentsguild.veelix.com.br/pt/#install), clique em **Copiar prompt de instalação** e cole o texto na conversa com o agente que você já usa no projeto.
-2. Escolha os especialistas quando o agente perguntar. Guildmaster e Ser QA já vêm incluídos. Confira se os perfis e as skills instalados aparecem no aplicativo.
+2. Escolha os especialistas quando o agente perguntar. Guildmaster e Sir QA já vêm incluídos. Confira se os perfis e as skills instalados aparecem no aplicativo.
 3. Ao concluir, use **Copiar primeira missão** no site e envie o pedido ao Guildmaster.
 
-Se o aplicativo pedir um arquivo, abra [Instalar por arquivo](https://agentsguild.veelix.com.br/pt/#installation-files). Anexe `grok-bot.md` à conversa com o Bot principal do Grok Bot e escolha os especialistas ali. O JSON inicial `agentes-chat.json` importa Guildmaster e Ser QA. Para incluir especialistas no Agentes.chat, peça ao agente instalador que gere um JSON com a equipe escolhida e revise o arquivo em **Configurações › Importar e exportar**.
+Se o aplicativo pedir um arquivo, abra [Instalar por arquivo](https://agentsguild.veelix.com.br/pt/#installation-files). Anexe `grok-bot.md` à conversa com o Bot principal do Grok Bot e escolha os especialistas ali. O JSON inicial `agentes-chat.json` importa Guildmaster e Sir QA. Para incluir especialistas no Agentes.chat, peça ao agente instalador que gere um JSON com a equipe escolhida e revise o arquivo em **Configurações › Importar e exportar**.
 
 ## Instalação local
 
@@ -42,6 +42,8 @@ O comando instala Gerente, QA, Desenvolvimento, UX/UI e Vídeo. Os outros papéi
 
 O instalador grava no projeto de destino as pastas completas das skills selecionadas. Para atualizar, repita a instalação com o mesmo ambiente e a mesma seleção. Arquivos idênticos são reutilizados e versões anteriores reconhecidas são atualizadas. Se houver personalizações em conflito, a instalação mostra os caminhos antes de gravar as atualizações.
 
+A versão 0.1.3 corrige os títulos exibidos dos agentes para **Sir**, como **Sir QA** e **Sir Developer**. Os IDs dos agentes e os vínculos com as skills permanecem os mesmos. Ao atualizar, reaproveite os perfis existentes e confira os títulos no aplicativo.
+
 A instalação mostra os comandos detectados e as referências a consultar. Para repetir a leitura sem instalar, rode `node "$kit/install.mjs" --dir . --doctor`. No projeto instalado, `node .agent-team/doctor.mjs --json` lista os dados para o Gerente. O diagnóstico lê scripts Node e aponta configurações de outras stacks e da CI para revisão.
 
 O catálogo também mostra [modelos sugeridos por papel](docs/models.md). A instalação mantém a seleção de modelos do seu ambiente.
@@ -59,7 +61,7 @@ A seleção é feita uma vez. A skill de instalação prepara o projeto e contin
 ### Orca via OpenCode V2
 
 1. Abra seu projeto no Orca e inicie o OpenCode V2 no terminal do Orca. Na [página de instalação](https://agentsguild.veelix.com.br/pt/#install), escolha **Orca via OpenCode V2** e cole o prompt de instalação no OpenCode. Para instalar pela linha de comando, use `--runtime opencode-v2` a partir da pasta do projeto.
-2. Selecione `team-manager` no OpenCode V2 nesse terminal. Para experimentar o ciclo de revisão, inclua **Ser Developer** na instalação e envie a primeira tarefa ao Guildmaster.
+2. Selecione `team-manager` no OpenCode V2 nesse terminal. Para experimentar o ciclo de revisão, inclua **Sir Developer** na instalação e envie a primeira tarefa ao Guildmaster.
 
 O fluxo completo rodou com um modelo real no terminal do Orca 1.4.304, no WSL 2, com OpenCode 2.5.1. O QA reprovou a primeira entrega, Desenvolvimento corrigiu, o QA aprovou a nova revisão e o Guildmaster validou o parecer final. A instalação completa gerou nove perfis e dez skills. No chat nativo do Orca, foram verificadas a abertura da sessão e a leitura da skill do Guildmaster. [Orca com WSL](https://orca.dev/docs/wsl-hosts)
 

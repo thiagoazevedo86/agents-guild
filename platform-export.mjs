@@ -1,16 +1,4 @@
 
-const names = {
-  manager: 'Guildmaster',
-  qa: 'Ser QA',
-  developer: 'Ser Developer',
-  'ux-ui': 'Ser UX/UI Designer',
-  prospector: 'Ser Market Researcher',
-  security: 'Ser Security Reviewer',
-  publisher: 'Ser Release Manager',
-  video: 'Ser Video Producer',
-  'agent-architect': 'Ser Agent Architect',
-};
-
 function skill(markdownFiles, key) {
   const directory = '.agents/skills/' + key + '/';
   const main = markdownFiles.get(directory + 'SKILL.md').toString('utf8').replace(/\r\n/g, '\n');
@@ -33,7 +21,7 @@ function profile(role, roster, runtime, { version, noticePreference }) {
   const workflow = role.id === 'manager'
     ? [
         'Você é o ponto de contato do usuário. Use os perfis instalados desta guilda: ' + roster.filter(member => member.id !== role.id)
-          .map(member => names[member.id] + ' (team-' + member.id + ')').join(', ') + '.',
+          .map(member => member.label + ' (team-' + member.id + ')').join(', ') + '.',
         delegation,
         'Encaminhe o mesmo brief e candidato ao QA. Em caso de reprovação, devolva ao responsável e peça um novo parecer para a revisão corrigida. Use a skill de documentação e preserve o aceite vinculado ao candidato.',
       ]
@@ -47,7 +35,7 @@ function profile(role, roster, runtime, { version, noticePreference }) {
   }
   return {
     key,
-    name: names[role.id],
+    name: role.label,
     handle: key,
     role: role.description,
     instructions: [
@@ -84,7 +72,7 @@ export function createExport(runtime, roles, markdownFiles, options = {}) {
 
   return [
     '# Agents Guild · Grok Bot',
-    'Configure os Bots pessoais selecionados neste pacote. Reaproveite apenas Bots que o usuário identificar como parte desta guilda. Use as capacidades nativas e a biblioteca privada de skills. Atribua a cada Bot as skills listadas em seu perfil e confirme as atribuições na interface. Se uma ação de criação ou atribuição estiver indisponível, informe o passo que precisa de ação do usuário. Mantenha o Guildmaster como contato principal. Não inicie tarefas ou rotinas e não publique templates durante a instalação.',
+    'Configure os Bots pessoais selecionados neste pacote. Reaproveite apenas Bots que o usuário identificar como parte desta guilda. Ao atualizar um Bot existente com o título anterior, corrija somente o prefixo de Ser para Sir. Use os nomes deste pacote ao criar Bots. Use as capacidades nativas e a biblioteca privada de skills. Atribua a cada Bot as skills listadas em seu perfil e confirme as atribuições na interface. Se uma ação de criação ou atribuição estiver indisponível, informe o passo que precisa de ação do usuário. Mantenha o Guildmaster como contato principal. Não inicie tarefas ou rotinas e não publique templates durante a instalação.',
     '## Perfis',
     ...agents.map(agent => ['### ' + agent.name + ' (' + agent.key + ')', agent.instructions].join('\n\n')),
     '## Skills para salvar na biblioteca privada',
