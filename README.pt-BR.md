@@ -56,6 +56,13 @@ Na instalação local, use `--update-notices enable` ou `--update-notices disabl
 
 A seleção é feita uma vez. A skill de instalação prepara o projeto e continua com a configuração e a conferência disponíveis no ambiente. Consulte a [verificação por ambiente](docs/install.md) ou o [guia para uma equipe existente no OpenBot](skills/team-install/references/openbot.md).
 
+### Orca via OpenCode V2
+
+1. Abra seu projeto no Orca e inicie o OpenCode V2 no terminal do Orca. Na [página de instalação](https://agentsguild.veelix.com.br/pt/#install), escolha **Orca via OpenCode V2** e cole o prompt de instalação no OpenCode. Para instalar pela linha de comando, use `--runtime opencode-v2` a partir da pasta do projeto.
+2. Selecione `team-manager` no OpenCode V2 nesse terminal. Para experimentar o ciclo de revisão, inclua **Ser Developer** na instalação e envie a primeira tarefa ao Guildmaster.
+
+O fluxo completo rodou com um modelo real no terminal do Orca 1.4.304, no WSL 2, com OpenCode 2.5.1. O QA reprovou a primeira entrega, Desenvolvimento corrigiu, o QA aprovou a nova revisão e o Guildmaster validou o parecer final. A instalação completa gerou nove perfis e dez skills. No chat nativo do Orca, foram verificadas a abertura da sessão e a leitura da skill do Guildmaster. [Orca com WSL](https://orca.dev/docs/wsl-hosts)
+
 ## Agentes.chat e Grok Bot
 
 Gere um arquivo com a equipe escolhida usando `node "$kit/install.mjs" --dir . --runtime agentes-chat --roles developer` ou troque o ambiente por `grok-bot`. O instalador imprime o caminho exato em `.agent-team/exports/<equipe>/<versão>/`. Uma nova versão fica ao lado das anteriores. Repetir a mesma versão reaproveita o arquivo idêntico e aponta eventuais conflitos com edições feitas por você. Consulte o [procedimento por plataforma](docs/install.md#integrações-em-validação) e o [teste de aceite](docs/install.md#teste-de-aceite-no-aplicativo).
@@ -79,6 +86,7 @@ O mesmo fluxo atende UX/UI, Pesquisa, Segurança, Vídeo e Publicação. Para v�
 | --- | --- |
 | Instalação interativa e por opções | Verificada localmente, incluindo a seleção e o tratamento de arquivos em conflito. |
 | OpenCode | OpenCode 1.19.6 e V2.4.6 reconheceram 9 perfis e 10 skills. Em 1.19.6, uma execução com respostas controladas verificou a retomada e o ciclo de correção e aceite entre sessões distintas. |
+| Orca via OpenCode V2 | Ciclo completo validado com um modelo real no terminal do Orca no WSL 2. [Como instalar](#orca-via-opencode-v2) |
 | Portátil | Instalação das skills verificada. Descoberta e execução dependem do agente escolhido. |
 | OpenBot Desktop | Os arquivos foram verificados no modo portátil. A atribuição nativa de todas as skills ainda precisa de teste em uma sessão autenticada. |
 | Aceite | A demo local verificou a reprovação inicial, a correção, o aceite e a invalidação do parecer após mudanças no brief ou no candidato. |

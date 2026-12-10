@@ -34,7 +34,8 @@ node evals/compare.mjs "C:/caminho/kit-anterior" "C:/caminho/resultados" gpt-6.2
 | --- | --- |
 | Instalação local | Oito testes passaram. Cobrem instalação, repetição e atualização nos modos Portátil, OpenCode 1.x e V2, seleção mínima e preservação de edição local. |
 | OpenCode 1.19.6 | O runtime listou 9 perfis e 10 skills. Uma execução com respostas controladas na CLI percorreu QA inicial, correção por Desenvolvimento, QA final e aceite pelo Gerente. A rodada de retomada chamou apenas QA. |
-| OpenCode V2.4.6 | O runtime listou 9 perfis e 10 skills. A API retornou a entrada do QA, e a referência estava disponível no diretório da skill. A execução com um modelo no V2 ainda precisa de teste. |
+| OpenCode V2.4.6 | O runtime listou 9 perfis e 10 skills. A API retornou a entrada do QA, e a referência estava disponível no diretório da skill. |
+| Orca 1.4.304 via OpenCode 2.5.1, no WSL 2 | A instalação completa gerou 9 perfis e 10 skills. Repetir a instalação preservou os arquivos, e a atualização de v0.1.1 para v0.1.2 preservou os IDs e a preferência de aviso. No terminal do Orca, uma missão com modelo real comprovou a reprovação inicial, a correção por Desenvolvimento, a aprovação da revisão corrigida e o aceite do Guildmaster. O validador rejeitou o parecer antigo para a versão corrigida. No chat nativo, foram verificadas a abertura da sessão e a leitura da skill do Guildmaster. |
 | OpenBot Desktop | A instalação portátil foi verificada. A instância separada chegou à tela de login e exige autenticação antes do teste de atribuição nativa. A conferência de perfis e revisões no aplicativo segue pendente. |
 | Porta de qualidade | A demo verificou reprovação, correção, aceite, retomada e invalidação do parecer após alterações no brief ou candidato. |
 

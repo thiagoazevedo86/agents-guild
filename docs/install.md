@@ -9,6 +9,7 @@ Se o aplicativo pedir um arquivo, abra [Instalar por arquivo](https://agentsguil
 | OpenBot Desktop | Use o perfil portátil para preparar o projeto. | Reaproveite ou crie os perfis e atribua as skills com as ferramentas nativas. Confira com `read_agent`. [Procedimento OpenBot](../skills/team-install/references/openbot.md) |
 | OpenCode 1.x | Use `opencode` para gerar perfis e skills. | Consulte `opencode agent list` na raiz do projeto e confira os perfis e as skills reconhecidas pela versão instalada. |
 | OpenCode V2 | Use `opencode-v2` para gerar a configuração dessa versão. | Confirme no OpenCode que os perfis e as skills da equipe foram carregados. |
+| Orca via OpenCode V2 | Use `opencode-v2` no projeto aberto a partir do terminal do Orca. | Inicie o OpenCode V2 nesse terminal e selecione `team-manager`. [Instalação e resultado do teste](../README.pt-BR.md#orca-via-opencode-v2) |
 | Agentes.chat | Use `agentes-chat` para gerar um JSON com os perfis e as skills atribuídas. | Importe em Configurações › Importar e exportar, revise e confirme. |
 | Grok Bot | Use `grok-bot` para gerar o Markdown com os perfis, as skills e as instruções. | Anexe ao Bot principal e confirme os Bots pessoais e as atribuições na biblioteca privada. |
 | Outros ambientes | Use `portable` se o ambiente lê `.agents/skills`. | Use a interface nativa disponível para criar ou reconhecer os papéis e vincular as skills. Registre a instalação como parcial se alguma dessas operações estiver indisponível. |

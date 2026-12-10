@@ -51,12 +51,20 @@ For local installations, use `--update-notices enable` or `--update-notices disa
 | Environment | Setup and verification |
 | --- | --- |
 | OpenCode 1.x and V2 | Use `opencode` or `opencode-v2`. Open the installed project and select `team-manager`. Both versions were checked for profile and skill discovery. |
+| Orca via OpenCode V2 | Use the [Orca terminal setup](#orca-via-opencode-v2). The full workflow was verified in the Orca terminal on WSL 2. |
 | OpenBot Desktop | Follow the [OpenBot setup guide](skills/team-install/references/openbot.md). Portable files have been checked. Native skill assignment still needs verification in an authenticated session. |
 | Portable | Use `portable` to install complete skill folders under `.agents/skills`. Start a session with an agent that supports that format and ask it to use `team-manager`. |
 | Agentes.chat | Use `agentes-chat` to generate the workspace JSON with the selected agents and skill assignments. Review and confirm the import in the app. |
 | Grok Bot | Use `grok-bot` to generate the Markdown setup package. Attach it in the primary Bot chat and verify the personal Bots and their skills. |
 
 For Agentes.chat and Grok Bot, the installer prints the exact export path under `.agent-team/exports/<team>/<version>/`. A new release writes alongside earlier exports. Repeating the same release reuses identical files and reports conflicting edits. File generation has been verified. In-app setup, handoffs, and updating existing profiles still need end-to-end verification. See the [installation guide and acceptance test](docs/install.md#teste-de-aceite-no-aplicativo) in Portuguese.
+
+### Orca via OpenCode V2
+
+1. Open your project in Orca and launch OpenCode V2 in its terminal. On the [installation page](https://agentsguild.veelix.com.br/?lang=en#install), choose **Orca via OpenCode V2** and paste the installation prompt into OpenCode. For CLI setup, use `--runtime opencode-v2` from the project directory.
+2. Select `team-manager` in OpenCode V2 in the Orca terminal. To try the reviewed workflow, include **Ser Developer** during setup and send the Guildmaster your first task.
+
+The complete workflow ran with a live model in the Orca 1.4.304 terminal on WSL 2 with OpenCode 2.5.1. QA rejected the first candidate, Development corrected it, QA approved the new revision, and the Guildmaster validated the final verdict. The full installation produced nine profiles and ten skills. In Orca’s native chat, verification covered session launch and loading the Guildmaster skill. [Orca WSL hosts](https://orca.dev/docs/wsl-hosts)
 
 ## First task
 
