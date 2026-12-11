@@ -5,7 +5,9 @@
     "1626a7c78ea7786789679ecd51e8ed7528c62124e0dfd8d52e356dbe10305639",
     "1f1b45ad4357d27dbef8a990373948ceb552a034af7845fdf26d44f3656468b5",
     "c6b81d695b87c3f02a151da573d6cc63a2b9c690ce20aa5029dab4bf0ea7603b",
-    "2214289cd93b0fe57ad0e31aa8d86f2794b85f320144149d38cbb4edd74fcb56"
+    "2214289cd93b0fe57ad0e31aa8d86f2794b85f320144149d38cbb4edd74fcb56",
+    "752c19d5e378e7b31c94b6e5c5e2ef64746690aaff9c9ec7c380f40d4196a969",
+    "2564d8069237cb3ee95de3206425d057b5adacc8591c474a80118463c2116c4a"
   ],
   ".agents/skills/team-agent-architect/SKILL.md": [
     "d5bd7ddca46b3db8227313a80e319ba0381b6baf2ce97ba8083e8baf85fdb8b7"
@@ -32,7 +34,13 @@
     "bca2d77a32706ad977ef419d784dfeeb27fb08d515c3d751b90cfd979495db2a"
   ],
   ".agents/skills/team-security/SKILL.md": [
-    "3f43b359f4ef8b979c4900cf3f4961a11bc694f673a3c3c30d49d833f43e9f5d"
+    "3f43b359f4ef8b979c4900cf3f4961a11bc694f673a3c3c30d49d833f43e9f5d",
+    "eb538ad6806a8f62cb737cae7a057df3f7dfb026a2dfe8ceae257a2d947f449d",
+    "2d95af8c403765629367abafcded844e6a464d0d39dfe7f48b763a52828730f4"
+  ],
+  ".agents/skills/team-security/references/revisao.md": [
+    "5ebd9a3c6bf0667d680cf99af2daff3e3e361f6e62bd46b7dae8620731d1c4e9",
+    "1383faa3158befdecfee319c028d27940649543bfa4c797f4e18af73ed7f2c6b"
   ],
   ".agents/skills/team-ux-ui/SKILL.md": [
     "53ccbb060b4e9520ed9b8aca7cde922800d431b6caab3d248f0e7d470d906985"

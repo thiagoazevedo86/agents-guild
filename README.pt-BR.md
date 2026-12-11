@@ -42,7 +42,7 @@ O comando instala Gerente, QA, Desenvolvimento, UX/UI e Vídeo. Os outros papéi
 
 O instalador grava no projeto de destino as pastas completas das skills selecionadas. Para atualizar, repita a instalação com o mesmo ambiente e a mesma seleção. Arquivos idênticos são reutilizados e versões anteriores reconhecidas são atualizadas. Se houver personalizações em conflito, a instalação mostra os caminhos antes de gravar as atualizações.
 
-A versão 0.1.3 corrige os títulos exibidos dos agentes para **Sir**, como **Sir QA** e **Sir Developer**. Os IDs dos agentes e os vínculos com as skills permanecem os mesmos. Ao atualizar, reaproveite os perfis existentes e confira os títulos no aplicativo.
+A versão 0.1.4 adiciona auditorias estáticas sob demanda ao **Sir Security Reviewer**. Ao auditar um módulo ou repositório, ele registra a cobertura e pode usar um relatório anterior do mesmo escopo para acompanhar correções. Para atualizar um projeto existente, repita a instalação com o mesmo ambiente e a mesma seleção de papéis.
 
 A instalação mostra os comandos detectados e as referências a consultar. Para repetir a leitura sem instalar, rode `node "$kit/install.mjs" --dir . --doctor`. No projeto instalado, `node .agent-team/doctor.mjs --json` lista os dados para o Gerente. O diagnóstico lê scripts Node e aponta configurações de outras stacks e da CI para revisão.
 

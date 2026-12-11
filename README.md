@@ -40,7 +40,7 @@ With `--dir .`, the installer writes to the current directory. Without `--dir`, 
 
 Repeat the command with the same environment and selection to update an installation. The installer reuses identical files, updates recognised versions and reports conflicts with customised files. Use `--doctor` to inspect the project before installing.
 
-Version 0.1.3 corrects the agents’ display titles to **Sir**, such as **Sir QA** and **Sir Developer**. Agent IDs and skill assignments stay the same. When updating a workspace, reuse the existing profiles and check that their display titles match the new package.
+Version 0.1.4 adds on-demand static audits to **Sir Security Reviewer**. When asked to audit a module or repository, the reviewer records what was covered and can use an earlier report with the same scope to track fixes. Update an existing workspace by rerunning the installer with the same environment and role selection.
 
 ## Optional update alerts
 
