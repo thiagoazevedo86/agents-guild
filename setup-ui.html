@@ -56,6 +56,8 @@ a { color: #145b47; }
   .grid { grid-template-columns: 1fr; }
   .actions { flex-direction: column; align-items: stretch; }
 }
+footer { margin-top: 2rem; border-top: 1px solid #ccd7d1; padding-top: 1rem; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; color: #145549; font-weight: 650; }
 </style>
 </head>
 <body>
@@ -65,6 +67,7 @@ a { color: #145b47; }
     <p>Projeto <code>{{project}}</code></p>
   </header>
   {{content}}
+  <footer><a href="https://github.com/sponsors/thiagoazevedo86" target="_blank" rel="noopener noreferrer">Apoiar o Agents Guild no GitHub Sponsors ↗</a></footer>
 </main>
 </body>
 </html>

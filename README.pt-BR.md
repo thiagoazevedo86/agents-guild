@@ -1,5 +1,7 @@
 # Agents Guild
 
+[Apoiar o Agents Guild no GitHub Sponsors](https://github.com/sponsors/thiagoazevedo86)
+
 [English](README.md)
 
 **Beta.** Consulte [o que foi verificado](#o-que-foi-verificado).

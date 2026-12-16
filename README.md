@@ -1,5 +1,7 @@
 # Agents Guild
 
+[Support Agents Guild on GitHub Sponsors](https://github.com/sponsors/thiagoazevedo86)
+
 [Português (Brasil)](README.pt-BR.md)
 
 **Beta.** See [Environments](#environments) for the current verification status.
